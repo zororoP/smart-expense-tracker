@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Expense Tracker - Nitesh Pathak</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Expense Tracker</h1>
+      <p class="subtitle">Personal, private expense tracking — runs in your browser</p>
+      <div class="meta">Developed by <strong>Nitesh Pathak</strong> • LNCT UNIVERSITY • LNCDBTC21059</div>
+    </header>
+
+    <main>
+      <section class="summary-card">
+        <div class="summary-left">
+          <h2>Monthly Summary</h2>
+          <p id="monthlyText">You spent ₹0 this month</p>
+        </div>
+        <div class="summary-right">
+          <button id="exportBtn" title="Export JSON">Export JSON</button>
+          <button id="importBtn" title="Import JSON">Import JSON</button>
+          <input id="fileInput" type="file" accept=".json" style="display:none" />
+        </div>
+      </section>
+
+      <section class="form-card">
+        <h3>Add Expense</h3>
+        <form id="expenseForm">
+          <div class="row">
+            <label>Category</label>
+            <input type="text" id="category" placeholder="Food / Travel / Bills" required />
+          </div>
+          <div class="row">
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" step="0.01" placeholder="e.g. 250.50" required />
+          </div>
+          <div class="row">
+            <label>Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="row">
+            <label>Note (optional)</label>
+            <input type="text" id="note" placeholder="Lunch with friends" />
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">Add Expense</button>
+            <button type="button" id="clearBtn" class="danger">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="list-card">
+        <h3>Expenses</h3>
+        <ul id="expenseList" class="expense-list"></ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="footer-left">© <strong>Nitesh Pathak</strong></div>
+      <div class="footer-right">LNCT UNIVERSITY — LNCDBTC21059</div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
